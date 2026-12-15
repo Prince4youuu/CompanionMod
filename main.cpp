@@ -100,3 +100,4 @@ private:
 };
 
 PL_REGISTER_MOD(ClientCompanionMod)
+
