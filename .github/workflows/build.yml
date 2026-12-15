@@ -33,12 +33,42 @@ jobs:
           cd build
           cmake --build . --config Release
 
-      - name: Package as .levipack
+      - name: Package as .levipack with Launcher Config UI
         run: |
-          mkdir -p pack/lib/arm64-v8a
-          cp build/libcompanion_mod.so pack/lib/arm64-v8a/
+          mkdir -p pack/config
           cp build/libcompanion_mod.so pack/
           cp manifest.json pack/
+          cat << 'EOF' > pack/config/config.json
+          {
+            "version": 1,
+            "modEnabled": true,
+            "selectedCategory": "Elemental",
+            "selectedCompanion": "Volt Mouse",
+            "currentLevel": 1,
+            "currentXP": 0,
+            "showRareDialogues": true
+          }
+          EOF
+          cat << 'EOF' > pack/config/config.schema.json
+          {
+            "type": "object",
+            "properties": {
+              "modEnabled": { "type": "boolean", "title": "Enable Companion Mod" },
+              "selectedCategory": {
+                "type": "string",
+                "title": "Companion Category",
+                "enum": ["Animals", "Elemental", "Heroes", "Chibi"]
+              },
+              "selectedCompanion": {
+                "type": "string",
+                "title": "Active Companion",
+                "enum": ["Shadow Pup", "Volt Mouse", "Mini Mark-I", "Chibi Kitsune"]
+              },
+              "currentLevel": { "type": "integer", "title": "Companion Level", "minimum": 1, "maximum": 100 },
+              "showRareDialogues": { "type": "boolean", "title": "Show Rare Dialogues" }
+            }
+          }
+          EOF
           cd pack
           zip -r ../ClientCompanionMod.levipack .
 
