@@ -1,4 +1,4 @@
-name: Build LeviLauncher Companion Mod
+name: Build LeviPack Companion Mod
 
 on:
   push:
@@ -17,7 +17,7 @@ jobs:
         uses: nttld/setup-ndk@v1
         id: setup-ndk
         with:
-          ndk-version: r26d
+          ndk-version: r28b
 
       - name: Configure CMake for arm64-v8a
         run: |
@@ -25,7 +25,7 @@ jobs:
           cmake .. \
             -DCMAKE_TOOLCHAIN_FILE=${{ steps.setup-ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake \
             -DANDROID_ABI=arm64-v8a \
-            -DANDROID_PLATFORM=android-24 \
+            -DANDROID_PLATFORM=android-28 \
             -DCMAKE_BUILD_TYPE=Release
 
       - name: Build .so Library
@@ -33,17 +33,18 @@ jobs:
           cd build
           cmake --build . --config Release
 
-      - name: Package Mod Zip for LeviLauncher
+      - name: Package as .levipack
         run: |
-          mkdir mod_package
-          cp build/libcompanion_mod.so mod_package/
-          cp manifest.json mod_package/
-          cd mod_package
-          zip -r ../CompanionMod_v1.zip .
+          mkdir -p pack/lib/arm64-v8a
+          cp build/libcompanion_mod.so pack/lib/arm64-v8a/
+          cp build/libcompanion_mod.so pack/
+          cp manifest.json pack/
+          cd pack
+          zip -r ../ClientCompanionMod.levipack .
 
-      - name: Upload Compiled Mod
+      - name: Upload .levipack Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CompanionMod-LeviLauncher
-          path: CompanionMod_v1.zip
+          name: ClientCompanionMod-levipack
+          path: ClientCompanionMod.levipack
           
