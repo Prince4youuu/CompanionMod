@@ -5,6 +5,6 @@
   "version": "1.0.0",
   "type": "preload-native",
   "entry": "libcompanion_mod.so",
-  "author": "CustomModder",
-  "description": "Client-side customizable companions with leveling, evolution, and rare dialogues."
+  "author": "Prince4yc",
+  "description": "Client-side customizable companions with categories, leveling, evolution, and rare dialogues."
 }
