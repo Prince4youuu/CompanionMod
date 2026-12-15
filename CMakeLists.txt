@@ -8,7 +8,6 @@ include(FetchContent)
 
 set(GH_BASE "https://github")
 set(IMGUI_PATH ".com/ocornut/imgui.git")
-set(DOBBY_PATH ".com/jmpews/Dobby.git")
 
 FetchContent_Declare(
     imgui
@@ -16,15 +15,6 @@ FetchContent_Declare(
     GIT_TAG v1.91.5
 )
 FetchContent_MakeAvailable(imgui)
-
-FetchContent_Declare(
-    dobby
-    GIT_REPOSITORY "${GH_BASE}${DOBBY_PATH}"
-    GIT_TAG master
-)
-set(DOBBY_BUILD_SHARED OFF CACHE BOOL "" FORCE)
-set(DOBBY_GENERATE_SHARED OFF CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(dobby)
 
 add_library(companion_mod SHARED
     main.cpp
@@ -46,7 +36,6 @@ find_library(egl-lib EGL)
 find_library(gles-lib GLESv3)
 
 target_link_libraries(companion_mod
-    dobby
     ${log-lib}
     ${android-lib}
     ${egl-lib}
