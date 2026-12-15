@@ -3,10 +3,8 @@
   "id": "client_companion_mod",
   "name": "Client Companion Mod",
   "version": "1.0.0",
-  "author": "CustomModder",
-  "description": "Client-side customizable companions with leveling, evolution, and rare dialogues.",
+  "type": "preload-native",
   "entry": "libcompanion_mod.so",
-  "minecraft_versions": [
-    "1.26.*"
-  ]
+  "author": "CustomModder",
+  "description": "Client-side customizable companions with leveling, evolution, and rare dialogues."
 }
