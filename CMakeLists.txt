@@ -12,7 +12,7 @@ set(PL_PATH ".com/LiteLDev/preloader-android.git")
 FetchContent_Declare(
     preloader_android
     GIT_REPOSITORY "${GH_BASE}${PL_PATH}"
-    GIT_TAG v0.2.2
+    GIT_TAG 0.2.3
 )
 FetchContent_MakeAvailable(preloader_android)
 
