@@ -6,16 +6,20 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
+set(GH_BASE "https://github")
+set(IMGUI_PATH ".com/ocornut/imgui.git")
+set(DOBBY_PATH ".com/jmpews/Dobby.git")
+
 FetchContent_Declare(
     imgui
-    GIT_REPOSITORY https://github.com
+    GIT_REPOSITORY "${GH_BASE}${IMGUI_PATH}"
     GIT_TAG v1.91.5
 )
 FetchContent_MakeAvailable(imgui)
 
 FetchContent_Declare(
     dobby
-    GIT_REPOSITORY https://github.com
+    GIT_REPOSITORY "${GH_BASE}${DOBBY_PATH}"
     GIT_TAG master
 )
 set(DOBBY_BUILD_SHARED OFF CACHE BOOL "" FORCE)
