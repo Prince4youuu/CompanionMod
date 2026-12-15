@@ -1,0 +1,49 @@
+name: Build LeviLauncher Companion Mod
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        id: setup-ndk
+        with:
+          ndk-version: r26d
+
+      - name: Configure CMake for arm64-v8a
+        run: |
+          mkdir build && cd build
+          cmake .. \
+            -DCMAKE_TOOLCHAIN_FILE=${{ steps.setup-ndk.outputs.ndk-path }}/build/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-24 \
+            -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build .so Library
+        run: |
+          cd build
+          cmake --build . --config Release
+
+      - name: Package Mod Zip for LeviLauncher
+        run: |
+          mkdir mod_package
+          cp build/libcompanion_mod.so mod_package/
+          cp manifest.json mod_package/
+          cd mod_package
+          zip -r ../CompanionMod_v1.zip .
+
+      - name: Upload Compiled Mod
+        uses: actions/upload-artifact@v4
+        with:
+          name: CompanionMod-LeviLauncher
+          path: CompanionMod_v1.zip
+          
